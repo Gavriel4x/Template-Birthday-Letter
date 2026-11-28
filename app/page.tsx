@@ -92,7 +92,7 @@ export default function Home() {
 
   useEffect(() => {
     try {
-      const saved = window.sessionStorage.getItem('farica-birthday-answers');
+      const saved = window.sessionStorage.getItem('brauni-birthday-answers');
       if (saved) setAnswers({ ...EMPTY_ANSWERS, ...JSON.parse(saved) });
     } catch {
       // The experience still works when browser storage is unavailable.
@@ -101,7 +101,7 @@ export default function Home() {
 
   useEffect(() => {
     try {
-      window.sessionStorage.setItem('farica-birthday-answers', JSON.stringify(answers));
+      window.sessionStorage.setItem('brauni-birthday-answers', JSON.stringify(answers));
     } catch {
       // Keep the answers in memory if browser storage is unavailable.
     }
@@ -169,7 +169,7 @@ export default function Home() {
           aria-label="Return to the beginning"
         >
           <span className="wordmark-star">✦</span>
-          <span>Farica&apos;s Birthday</span>
+          <span>Brauni&apos;s Birthday</span>
         </button>
 
         <div className="progress-wrap" aria-label={`Step ${step + 1} of 6`}>
@@ -188,7 +188,7 @@ export default function Home() {
           <div className="letter-scene" aria-live="polite">
             <article className="letter-card">
               <p className="letter-kicker">A little letter for</p>
-              <h1>Farica</h1>
+              <h1>Brauni</h1>
               <div className="tiny-rule" aria-hidden="true" />
               <p className="letter-copy">
                 Tapi sebelum kamu baca sampai akhir, ada beberapa hal yang
@@ -300,7 +300,7 @@ export default function Home() {
 
           <article className="closing-letter">
             <p className="pretitle">And finally…</p>
-            <h1 ref={headingRef} tabIndex={-1}>Happy Birthday, you. 🤍</h1>
+            <h1 ref={headingRef} tabIndex={-1}>Happy birthday, Brauni. 🤍</h1>
             <div className="closing-rule"><span>✦</span></div>
 
             <div className="closing-copy">
@@ -332,6 +332,7 @@ export default function Home() {
                 Keep growing. Keep dreaming.<br />
                 And please… keep being you.
               </p>
+              <p>I’m really glad I got to know you. I hope this little letter makes you smile.</p>
             </div>
 
             <p className="rey-signature">— Rey <span>🤍</span></p>

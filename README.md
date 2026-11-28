@@ -1,10 +1,10 @@
-# A Little Letter for Farica
+# A Little Letter for Brauni
 
-A private-feeling, mobile-first birthday experience made for Farica by Rey. It runs entirely in the browser: there is no database, account, analytics, or server-side answer storage.
+A private-feeling, mobile-first birthday experience made for Brauni by Rey. It runs entirely in the browser: there is no database, account, analytics, or server-side answer storage.
 
 ## Before sharing it
 
-To make the last button open Rey's WhatsApp chat directly, put his full number (country code included, without `+`, spaces, or dashes) in `REY_WHATSAPP` near the top of `app/page.tsx`. For example, an Indonesian number would start with `62`. If it stays blank, WhatsApp will let Farica choose the chat herself.
+To make the last button open Rey's WhatsApp chat directly, put his full number (country code included, without `+`, spaces, or dashes) in `REY_WHATSAPP` near the top of `app/page.tsx`. For example, an Indonesian number would start with `62`. If it stays blank, WhatsApp will let Brauni choose the chat herself.
 
 ## Publish with GitHub Pages
 
