@@ -16,7 +16,32 @@ type Question = {
   multiline?: boolean;
 };
 
-const REY_WHATSAPP = '';
+const GAV_WHATSAPP = '';
+
+const MEMORIES = [
+  { name: 'memory-01', alt: 'A close-up selfie of the two of us', width: 1080, height: 1440 },
+  { name: 'memory-02', alt: 'A cozy moment under a floral blanket with a green sleep mask', width: 1440, height: 1080 },
+  { name: 'memory-03', alt: 'Brauni by an entrance lit with strings of lights', width: 1080, height: 1440 },
+];
+
+function MemoryPhotos({ cover = false }: { cover?: boolean }) {
+  return (
+    <div className={cover ? 'photo-collage' : 'memory-grid'}>
+      {MEMORIES.map(({ name, alt, width, height }, index) => (
+        <figure key={name} className="memory-print">
+          <img
+            src={`${import.meta.env.BASE_URL}memories/${name}.jpg`}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={cover ? 'eager' : 'lazy'}
+            fetchPriority={cover && index === 0 ? 'high' : 'auto'}
+          />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 const QUESTIONS: Question[] = [
   {
@@ -72,7 +97,7 @@ const QUESTIONS: Question[] = [
     ],
     label: 'The lesson I’m carrying forward is…',
     placeholder: 'What has this chapter taught you?',
-    nextLabel: 'Read Rey’s letter',
+    nextLabel: 'Read Gav’s letter',
     multiline: true,
   },
 ];
@@ -87,6 +112,7 @@ const EMPTY_ANSWERS: Answers = {
 export default function Home() {
   const [step, setStep] = useState(0);
   const [opened, setOpened] = useState(false);
+  const [candleOut, setCandleOut] = useState(false);
   const [answers, setAnswers] = useState<Answers>(EMPTY_ANSWERS);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -133,9 +159,9 @@ export default function Home() {
   }
 
   function whatsappUrl() {
-    const number = REY_WHATSAPP.replace(/\D/g, '');
+    const number = GAV_WHATSAPP.replace(/\D/g, '');
     const message = [
-      'Hi Rey! 🤍',
+      'Hi Gav! 🤍',
       'Aku sudah selesai baca website-nya. Ini jawabanku:',
       '',
       `🎂 Umurku sekarang: ${answers.age}`,
@@ -182,50 +208,23 @@ export default function Home() {
 
       {step === 0 && (
         <section className={`opening-stage screen-enter ${opened ? 'is-open' : ''}`}>
-          <div className="sparkle sparkle-one" aria-hidden="true">✦</div>
-          <div className="sparkle sparkle-two" aria-hidden="true">✧</div>
-
-          <div className="letter-scene" aria-live="polite">
-            <article className="letter-card">
-              <p className="letter-kicker">A little letter for</p>
-              <h1>Brauni</h1>
-              <div className="tiny-rule" aria-hidden="true" />
-              <p className="letter-copy">
-                Tapi sebelum kamu baca sampai akhir, ada beberapa hal yang
-                pengen aku tanyain ke kamu.
-              </p>
-              <p className="signature">Made especially for you&nbsp; ♡</p>
-            </article>
-
-            <div className="envelope" aria-hidden="true">
-              <div className="envelope-back" />
-              <div className="envelope-letter" />
-              <div className="envelope-front" />
-              <div className="envelope-flap" />
-              <div className="wax-seal">R</div>
-            </div>
-          </div>
-
           <div className="intro-copy">
-            <p className="pretitle">Psst… this one is for you</p>
-            <h2>Rey has a letter for you. 💌</h2>
-            <p>
-              So… take your time, jawabnya yang jujur ya. Because this little
-              website is made especially for you. 🤍
+            <h1>Happy birthday,<br /><em>Brauni.</em></h1>
+            <p className="opening-message" aria-live="polite">
+              {opened
+                ? 'Tapi sebelum kamu baca sampai akhir, ada beberapa hal yang pengen aku tanyain. Jawabnya yang jujur ya. 🤍'
+                : 'A little letter from Gav, with a few moments I wanted to keep.'}
             </p>
             <button
               className="primary-button opening-button"
               type="button"
               onClick={goForward}
-              aria-expanded={opened}
             >
-              <span>{opened ? 'Begin the little journey' : 'Open the letter'}</span>
-              <span className="button-icon" aria-hidden="true">{opened ? '→' : '♡'}</span>
+              <span>{opened ? 'Begin the little journey' : 'Open your letter'}</span>
+              <span className="button-icon" aria-hidden="true">{opened ? '→' : '↗'}</span>
             </button>
-            <p className={`open-hint ${opened ? 'visible' : ''}`}>
-              The letter is open—there are four little questions inside.
-            </p>
           </div>
+          <MemoryPhotos cover />
         </section>
       )}
 
@@ -245,7 +244,7 @@ export default function Home() {
           <div className="answer-card">
             <span className="tape tape-left" aria-hidden="true" />
             <span className="tape tape-right" aria-hidden="true" />
-            <p className="answer-note">Your answer stays between you &amp; Rey</p>
+            <p className="answer-note">Your answer stays between you &amp; Gav</p>
             <label htmlFor={`answer-${question.key}`}>{question.label}</label>
 
             {question.multiline ? (
@@ -301,13 +300,33 @@ export default function Home() {
           <article className="closing-letter">
             <p className="pretitle">And finally…</p>
             <h1 ref={headingRef} tabIndex={-1}>Happy birthday, Brauni. 🤍</h1>
+            <div className={`birthday-wish ${candleOut ? 'candle-out' : ''}`} aria-live="polite">
+              <span className="birthday-candle" aria-hidden="true">
+                <span className="candle-flame" />
+                {candleOut && (
+                  <span className="wish-confetti">
+                    {['✦', '✧', '♡', '✦', '·', '♡'].map((symbol, index) => (
+                      <span key={index}>{symbol}</span>
+                    ))}
+                  </span>
+                )}
+              </span>
+              <button
+                className="candle-button"
+                type="button"
+                aria-disabled={candleOut}
+                onClick={() => setCandleOut(true)}
+              >
+                {candleOut ? 'Wish made! ♡' : 'Blow out the candle'}
+              </button>
+            </div>
             <div className="closing-rule"><span>✦</span></div>
 
             <div className="closing-copy">
               <p>Terima kasih sudah sampai di sini.</p>
               <p>
                 Mungkin website kecil ini nggak bisa menggambarkan seberapa
-                berartinya kamu buat Rey.
+                berartinya kamu buat Gav.
               </p>
               <p>
                 Aku berharap, di usia yang baru ini kamu menemukan lebih banyak
@@ -335,12 +354,12 @@ export default function Home() {
               <p>I’m really glad I got to know you. I hope this little letter makes you smile.</p>
             </div>
 
-            <p className="rey-signature">— Rey <span>🤍</span></p>
+            <p className="sender-signature">With love, Gav <span>🤍</span></p>
           </article>
 
           <aside className="answer-summary">
             <p className="pretitle">One last little thing</p>
-            <h2>Send your answers to Rey?</h2>
+            <h2>Send your answers to Gav?</h2>
             <p className="summary-intro">
               Nothing was sent or saved online. Tap below when you&apos;re ready,
               and your answers will be prepared as a WhatsApp message.
@@ -361,12 +380,16 @@ export default function Home() {
               I want to edit an answer
             </button>
           </aside>
+          <section className="closing-memories" aria-labelledby="memories-title">
+            <h2 id="memories-title">Little moments worth keeping.</h2>
+            <MemoryPhotos />
+          </section>
         </section>
       )}
 
       <footer className="site-footer">
         <span>Made for one very special day</span>
-        <span className="footer-mark">With love, Rey</span>
+        <span className="footer-mark">With love, Gav</span>
       </footer>
     </main>
   );
